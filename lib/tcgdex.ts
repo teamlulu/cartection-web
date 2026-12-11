@@ -1,30 +1,25 @@
-import type { Extension, ExtensionDetail } from "./types";
+import type { Extension, ExtensionDetail, CarteResume } from "./types";
 
 const API = "https://api.tcgdex.net/v2/fr";
 
 export async function getExtensions(): Promise<Extension[]> {
   "use cache";
-
   const reponse = await fetch(`${API}/sets`);
-
-  if (!reponse.ok) {
-    throw new Error("Impossible de charger les extensions");
-  }
-
+  if (!reponse.ok) throw new Error("Impossible de charger les extensions");
   return reponse.json();
 }
+
 export async function getExtension(id: string): Promise<ExtensionDetail | null> {
   "use cache";
-
   const reponse = await fetch(`${API}/sets/${id}`);
+  if (reponse.status === 404) return null;
+  if (!reponse.ok) throw new Error(`Impossible de charger l'extension ${id}`);
+  return reponse.json();
+}
 
-  if (reponse.status === 404) {
-    return null;
-  }
-
-  if (!reponse.ok) {
-    throw new Error(`Impossible de charger l'extension ${id}`);
-  }
-
+export async function rechercherCartes(nom: string): Promise<CarteResume[]> {
+  "use cache";
+  const reponse = await fetch(`${API}/cards?name=${encodeURIComponent(nom)}`);
+  if (!reponse.ok) throw new Error("Impossible de rechercher les cartes");
   return reponse.json();
 }

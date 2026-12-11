@@ -7,6 +7,9 @@ export default async function Accueil() {
   return (
     <main className="p-8">
       <h1 className="mb-6 text-3xl font-bold">Cartection</h1>
+      <Link href="/recherche" className="text-blue-600 hover:underline">
+  🔍 Rechercher une carte
+</Link>
       <p className="mb-6">{extensions.length} extensions</p>
 
       <ul className="grid grid-cols-2 gap-4 md:grid-cols-4">
