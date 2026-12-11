@@ -1,11 +1,15 @@
-"use client";
-
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import CarteVignette from "@/components/CarteVignette";
-import { useCollection } from "@/lib/useCollection";
+import { getCollection } from "@/lib/collection";
+import { createClient } from "@/lib/supabase/server";
 
-export default function PageCollection() {
-  const { cartes } = useCollection();
+export default async function PageCollection() {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+  if (!data) redirect("/connexion");
+
+  const cartes = await getCollection();
 
   return (
     <main className="p-8">
@@ -22,7 +26,7 @@ export default function PageCollection() {
         <ul className="grid grid-cols-3 gap-4 md:grid-cols-6">
           {cartes.map((carte) => (
             <li key={carte.id}>
-              <CarteVignette carte={carte} />
+              <CarteVignette carte={carte} afficherNumero boutonRapide possedee />
             </li>
           ))}
         </ul>

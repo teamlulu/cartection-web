@@ -13,6 +13,9 @@ export default async function Accueil() {
 <Link href="/collection" className="ml-4 text-blue-600 hover:underline">
   📚 Ma collection
 </Link>
+<Link href="/compte" className="ml-4 text-blue-600 hover:underline">
+  👤 Mon compte
+</Link>
       <p className="mb-6">{extensions.length} extensions</p>
 
       <ul className="grid grid-cols-2 gap-4 md:grid-cols-4">
