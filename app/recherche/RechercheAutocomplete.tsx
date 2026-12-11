@@ -60,7 +60,7 @@ export default function RechercheAutocomplete({ valeurInitiale }: Props) {
       </Form>
 
       {affichees.length > 0 && (
-        <ul className="absolute z-10 mt-1 w-full rounded border bg-white shadow">
+        <ul className="absolute z-10 mt-1 w-full rounded border border-bordure bg-surface shadow">
           {affichees.map((nomCarte) => (
             <li key={nomCarte}>
               <Link

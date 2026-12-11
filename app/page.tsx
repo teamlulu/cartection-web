@@ -9,7 +9,7 @@ export default async function Accueil() {
 
   return (
     <main className="p-8">
-      <h1 className="mb-6 text-3xl font-bold">Cartection</h1>
+      <h1 className="mb-6 text-3xl font-bold">Toutes les extensions</h1>
 
       <nav className="mb-6 flex gap-4">
         <Link href="/recherche" className="text-blue-600 hover:underline">
