@@ -3,6 +3,7 @@
 import { useTransition } from "react";
 import { ajouterCarte, changerQuantite, retirerCarte } from "@/lib/actionsCollection";
 import type { CarteResume } from "@/lib/types";
+import Bouton from "@/components/ui/Bouton";
 
 interface Props {
   carte: CarteResume;
@@ -14,45 +15,55 @@ export default function BoutonCollection({ carte, quantite }: Props) {
 
   if (quantite === 0) {
     return (
-      <button
+      <Bouton
+        variante="succes"
+        className="mt-6"
         onClick={() => demarrer(() => ajouterCarte(carte))}
         disabled={enCours}
-        className={`mt-6 rounded bg-green-600 px-4 py-2 text-white ${enCours ? "opacity-50" : ""}`}
       >
         {enCours ? "Un instant…" : "Ajouter à ma collection"}
-      </button>
+      </Bouton>
     );
   }
 
+  function retirer() {
+    const message =
+      quantite > 1
+        ? `Retirer les ${quantite} exemplaires de ${carte.name} de votre collection ?`
+        : `Retirer ${carte.name} de votre collection ?`;
+    if (!window.confirm(message)) return;
+    demarrer(() => retirerCarte(carte.id));
+  }
+
   return (
-    <div className={`mt-6 ${enCours ? "opacity-50" : ""}`}>
+    <div className="mt-6" aria-busy={enCours}>
       <div className="flex items-center gap-3">
-        <button
+        <Bouton
+          variante="secondaire"
+          className="w-11 px-0 text-lg"
+          aria-label="Retirer un exemplaire"
           onClick={() => demarrer(() => changerQuantite(carte.id, quantite - 1))}
           disabled={enCours || quantite === 1}
-          className="h-9 w-9 rounded border text-lg disabled:opacity-30"
         >
-          −
-        </button>
-        <span>
+          <span aria-hidden="true">−</span>
+        </Bouton>
+        <span aria-live="polite">
           {quantite} exemplaire{quantite > 1 && "s"}
         </span>
-        <button
+        <Bouton
+          variante="secondaire"
+          className="w-11 px-0 text-lg"
+          aria-label="Ajouter un exemplaire"
           onClick={() => demarrer(() => changerQuantite(carte.id, quantite + 1))}
           disabled={enCours}
-          className="h-9 w-9 rounded border text-lg"
         >
-          +
-        </button>
+          <span aria-hidden="true">+</span>
+        </Bouton>
       </div>
 
-      <button
-        onClick={() => demarrer(() => retirerCarte(carte.id))}
-        disabled={enCours}
-        className="mt-3 text-sm text-red-600 hover:underline"
-      >
+      <Bouton variante="dangerDiscret" className="mt-2 text-sm" onClick={retirer} disabled={enCours}>
         Retirer de ma collection
-      </button>
+      </Bouton>
     </div>
   );
 }

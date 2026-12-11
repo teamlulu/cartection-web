@@ -1,4 +1,7 @@
 import { connexion, inscription } from "./actions";
+import Bouton from "@/components/ui/Bouton";
+import Champ from "@/components/ui/Champ";
+import Alerte from "@/components/ui/Alerte";
 
 interface Props {
   searchParams: Promise<{ erreur?: string }>;
@@ -8,27 +11,26 @@ export default async function PageConnexion({ searchParams }: Props) {
   const { erreur } = await searchParams;
 
   return (
-    <main className="mx-auto max-w-sm p-8">
+    <main className="mx-auto max-w-sm p-4 md:p-8">
       <h1 className="mb-6 text-2xl font-bold">Connexion</h1>
 
-      {erreur && <p className="mb-4 rounded bg-red-100 p-3 text-red-700">{erreur}</p>}
+      {erreur && <Alerte type="erreur">{erreur}</Alerte>}
 
-      <form className="flex flex-col gap-3">
-        <label>
-          Email
-          <input name="email" type="email" required className="block w-full rounded border px-3 py-2" />
-        </label>
-        <label>
-          Mot de passe
-          <input name="password" type="password" required minLength={6} className="block w-full rounded border px-3 py-2" />
-        </label>
+      <form className="flex flex-col gap-4">
+        <Champ label="Email" name="email" type="email" autoComplete="email" required />
+        <Champ
+          label="Mot de passe (6 caractères minimum)"
+          name="password"
+          type="password"
+          autoComplete="current-password"
+          required
+          minLength={6}
+        />
 
-        <button formAction={connexion} className="rounded bg-blue-600 px-4 py-2 text-white">
-          Se connecter
-        </button>
-        <button formAction={inscription} className="rounded border px-4 py-2">
+        <Bouton formAction={connexion}>Se connecter</Bouton>
+        <Bouton formAction={inscription} variante="secondaire">
           Créer un compte
-        </button>
+        </Bouton>
       </form>
     </main>
   );

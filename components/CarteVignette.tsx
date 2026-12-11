@@ -24,25 +24,26 @@ export default function CarteVignette({
     <div>
       <div className="relative">
         <div className={grisee ? "opacity-40 grayscale transition hover:opacity-100 hover:grayscale-0" : ""}>
-          <Link href={`/cartes/${carte.id}`} className="block hover:opacity-80">
+          <Link href={`/cartes/${carte.id}`} className="block rounded-lg hover:opacity-80" tabIndex={-1}>
             {carte.image ? (
               <img
                 src={`${carte.image}/low.webp`}
-                alt={carte.name}
+                alt=""
                 loading="lazy"
                 className="rounded-lg"
               />
             ) : (
-              <div className="flex aspect-5/7 items-center justify-center rounded-lg bg-gray-200 text-sm text-gray-500">
-                Pas d'image
+              <div className="flex aspect-5/7 items-center justify-center rounded-lg border border-bordure bg-surface text-sm text-texte-doux">
+                Pas d&apos;image
               </div>
             )}
           </Link>
         </div>
 
         {quantite > 1 && (
-          <span className="absolute left-2 top-2 rounded-full bg-blue-600 px-2 text-xs font-bold text-white shadow">
-            ×{quantite}
+          <span className="absolute left-2 top-2 rounded-full bg-accent px-2 text-xs font-bold text-accent-texte shadow">
+            <span aria-hidden="true">×{quantite}</span>
+            <span className="sr-only">{quantite} exemplaires</span>
           </span>
         )}
 
@@ -52,6 +53,7 @@ export default function CarteVignette({
       <Link href={`/cartes/${carte.id}`} className="mt-1 block text-sm hover:underline">
         {afficherNumero && `${carte.localId} · `}
         {carte.name}
+        {grisee && <span className="sr-only"> (non possédée)</span>}
       </Link>
     </div>
   );

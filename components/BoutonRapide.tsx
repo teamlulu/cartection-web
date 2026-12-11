@@ -11,6 +11,9 @@ interface Props {
 
 export default function BoutonRapide({ carte, possedee }: Props) {
   const [enCours, demarrer] = useTransition();
+  const libelle = possedee
+    ? `Retirer ${carte.name} de ma collection`
+    : `Ajouter ${carte.name} à ma collection`;
 
   function basculer() {
     demarrer(async () => {
@@ -23,12 +26,13 @@ export default function BoutonRapide({ carte, possedee }: Props) {
     <button
       onClick={basculer}
       disabled={enCours}
-      title={possedee ? "Retirer de ma collection" : "Ajouter à ma collection"}
-      className={`absolute bottom-2 right-2 flex h-8 w-8 items-center justify-center rounded-full text-lg font-bold text-white shadow ${
-        possedee ? "bg-green-600" : "bg-gray-800/70"
-      } ${enCours ? "opacity-50" : ""}`}
+      aria-label={libelle}
+      title={libelle}
+      className={`absolute bottom-2 right-2 flex h-9 w-9 items-center justify-center rounded-full text-lg font-bold shadow transition disabled:opacity-50 ${
+        possedee ? "bg-succes text-succes-texte" : "bg-texte/75 text-fond"
+      }`}
     >
-      {possedee ? "✓" : "+"}
+      <span aria-hidden="true">{possedee ? "✓" : "+"}</span>
     </button>
   );
 }

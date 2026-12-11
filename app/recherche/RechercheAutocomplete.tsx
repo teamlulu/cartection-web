@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import Form from "next/form";
 import Link from "next/link";
+import Bouton from "@/components/ui/Bouton";
+import { classesChamp } from "@/components/ui/Champ";
 
 interface Props {
   valeurInitiale: string;
@@ -41,8 +43,8 @@ export default function RechercheAutocomplete({ valeurInitiale }: Props) {
   const affichees = ouvert && texte.trim().length >= 2 ? suggestions : [];
 
   return (
-    <div className="relative mb-6 w-fit">
-      <Form action="/recherche" className="flex gap-2">
+    <div className="relative mb-6 w-full max-w-md">
+      <Form action="/recherche" role="search" className="flex gap-2">
         <input
           name="q"
           value={texte}
@@ -50,22 +52,27 @@ export default function RechercheAutocomplete({ valeurInitiale }: Props) {
             setTexte(e.target.value);
             setOuvert(true);
           }}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setOuvert(false);
+          }}
+          aria-label="Nom de la carte"
           placeholder="Ex : Pikachu"
           autoComplete="off"
-          className="rounded border px-3 py-2"
+          className={`${classesChamp} min-w-0 flex-1`}
         />
-        <button type="submit" className="rounded bg-blue-600 px-4 py-2 text-white">
-          Rechercher
-        </button>
+        <Bouton type="submit">Rechercher</Bouton>
       </Form>
 
       {affichees.length > 0 && (
-        <ul className="absolute z-10 mt-1 w-full rounded border border-bordure bg-surface shadow">
+        <ul
+          aria-label="Suggestions"
+          className="absolute z-10 mt-1 w-full overflow-hidden rounded-lg border border-bordure bg-surface shadow-lg"
+        >
           {affichees.map((nomCarte) => (
             <li key={nomCarte}>
               <Link
                 href={`/recherche?q=${encodeURIComponent(nomCarte)}`}
-                className="block px-3 py-2 hover:bg-gray-100"
+                className="block min-h-11 px-3 py-2 hover:bg-fond"
               >
                 {nomCarte}
               </Link>
