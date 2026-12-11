@@ -26,7 +26,7 @@ export default async function PageCollection() {
         <ul className="grid grid-cols-3 gap-4 md:grid-cols-6">
           {cartes.map((carte) => (
             <li key={carte.id}>
-              <CarteVignette carte={carte} afficherNumero boutonRapide possedee />
+              <CarteVignette carte={carte} afficherNumero boutonRapide quantite={carte.quantite} />
             </li>
           ))}
         </ul>

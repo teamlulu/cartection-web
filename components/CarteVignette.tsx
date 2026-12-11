@@ -7,7 +7,7 @@ interface Props {
   afficherNumero?: boolean;
   boutonRapide?: boolean;
   griserSiAbsente?: boolean;
-  possedee?: boolean;
+  quantite?: number;
 }
 
 export default function CarteVignette({
@@ -15,8 +15,9 @@ export default function CarteVignette({
   afficherNumero = false,
   boutonRapide = false,
   griserSiAbsente = false,
-  possedee = false,
+  quantite = 0,
 }: Props) {
+  const possedee = quantite > 0;
   const grisee = griserSiAbsente && !possedee;
 
   return (
@@ -38,6 +39,13 @@ export default function CarteVignette({
             )}
           </Link>
         </div>
+
+        {quantite > 1 && (
+          <span className="absolute left-2 top-2 rounded-full bg-blue-600 px-2 text-xs font-bold text-white shadow">
+            ×{quantite}
+          </span>
+        )}
+
         {boutonRapide && <BoutonRapide carte={carte} possedee={possedee} />}
       </div>
 

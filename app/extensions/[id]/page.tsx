@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getExtension } from "@/lib/tcgdex";
-import { getIdsPossedes } from "@/lib/collection";
+import { getQuantites } from "@/lib/collection";
 import CarteVignette from "@/components/CarteVignette";
 import Progression from "@/components/Progression";
 
@@ -17,8 +17,8 @@ export default async function PageExtension({ params }: Props) {
     notFound();
   }
 
-  const idsPossedes = await getIdsPossedes();
-  const nbPossedees = extension.cards.filter((carte) => idsPossedes.includes(carte.id)).length;
+  const quantites = await getQuantites();
+  const nbPossedees = extension.cards.filter((carte) => (quantites[carte.id] ?? 0) > 0).length;
 
   return (
     <main className="p-8">
@@ -37,7 +37,7 @@ export default async function PageExtension({ params }: Props) {
               afficherNumero
               boutonRapide
               griserSiAbsente
-              possedee={idsPossedes.includes(carte.id)}
+              quantite={quantites[carte.id] ?? 0}
             />
           </li>
         ))}

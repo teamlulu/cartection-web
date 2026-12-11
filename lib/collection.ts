@@ -1,11 +1,11 @@
 import { createClient } from "@/lib/supabase/server";
-import type { CarteResume } from "./types";
+import type { CartePossedee } from "./types";
 
-export async function getCollection(): Promise<CarteResume[]> {
+export async function getCollection(): Promise<CartePossedee[]> {
   const supabase = await createClient();
   const { data } = await supabase
     .from("collection")
-    .select("carte_id, local_id, nom, image")
+    .select("carte_id, local_id, nom, image, quantite")
     .order("ajoute_le", { ascending: false });
 
   return (data ?? []).map((ligne) => ({
@@ -13,12 +13,19 @@ export async function getCollection(): Promise<CarteResume[]> {
     localId: ligne.local_id,
     name: ligne.nom,
     image: ligne.image ?? undefined,
+    quantite: ligne.quantite,
   }));
 }
 
-export async function getIdsPossedes(): Promise<string[]> {
+export async function getQuantites(): Promise<Record<string, number>> {
   const cartes = await getCollection();
-  return cartes.map((carte) => carte.id);
+  const quantites: Record<string, number> = {};
+
+  for (const carte of cartes) {
+    quantites[carte.id] = carte.quantite;
+  }
+
+  return quantites;
 }
 
 export async function getNbParExtension(): Promise<Record<string, number>> {

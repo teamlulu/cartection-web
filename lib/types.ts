@@ -33,3 +33,7 @@ export interface CarteDetail extends CarteResume {
   attacks?: Attaque[];
   set: { id: string; name: string };
 }
+
+export interface CartePossedee extends CarteResume {
+  quantite: number;
+}

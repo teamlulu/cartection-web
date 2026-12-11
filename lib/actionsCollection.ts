@@ -36,3 +36,16 @@ export async function retirerCarte(id: string) {
   }
   revalidatePath("/", "layout");
 }
+
+export async function changerQuantite(id: string, quantite: number) {
+  if (!Number.isInteger(quantite)) throw new Error("Quantité invalide");
+  if (quantite <= 0) return retirerCarte(id);
+
+  const supabase = await clientConnecte();
+  const { error } = await supabase.from("collection").update({ quantite }).eq("carte_id", id);
+  if (error) {
+    console.log("Erreur Supabase :", error);
+    throw new Error("Impossible de modifier la quantité");
+  }
+  revalidatePath("/", "layout");
+}

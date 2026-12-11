@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCarte } from "@/lib/tcgdex";
+import { getQuantites } from "@/lib/collection";
 import BoutonCollection from "./BoutonCollection";
-import { getIdsPossedes } from "@/lib/collection";
+
 interface Props {
   params: Promise<{ id: string }>;
 }
@@ -12,7 +13,7 @@ export default async function PageCarte({ params }: Props) {
   const carte = await getCarte(id);
 
   if (!carte) notFound();
-  const idsPossedes = await getIdsPossedes();
+  const quantites = await getQuantites();
 
   return (
     <main className="p-8">
@@ -45,7 +46,7 @@ export default async function PageCarte({ params }: Props) {
 
           <BoutonCollection
             carte={{ id: carte.id, localId: carte.localId, name: carte.name, image: carte.image }}
-            possedee={idsPossedes.includes(carte.id)}
+            quantite={quantites[carte.id] ?? 0}
           />
 
           {carte.attacks && (
