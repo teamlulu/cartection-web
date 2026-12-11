@@ -1,13 +1,22 @@
 import type { CarteResume } from "@/lib/types";
 import Link from "next/link";
+import BoutonRapide from "./BoutonRapide";
+import Grisage from "./Grisage";
 
 interface Props {
   carte: CarteResume;
   afficherNumero?: boolean;
+  boutonRapide?: boolean;
+  griserSiAbsente?: boolean;
 }
 
-export default function CarteVignette({ carte, afficherNumero = false }: Props) {
-  return (
+export default function CarteVignette({
+  carte,
+  afficherNumero = false,
+  boutonRapide = false,
+  griserSiAbsente = false,
+}: Props) {
+  const image = (
     <Link href={`/cartes/${carte.id}`} className="block hover:opacity-80">
       {carte.image ? (
         <img
@@ -21,10 +30,20 @@ export default function CarteVignette({ carte, afficherNumero = false }: Props) 
           Pas d'image
         </div>
       )}
-      <p className="mt-1 text-sm">
+    </Link>
+  );
+
+  return (
+    <div>
+      <div className="relative">
+        {griserSiAbsente ? <Grisage id={carte.id}>{image}</Grisage> : image}
+        {boutonRapide && <BoutonRapide carte={carte} />}
+      </div>
+
+      <Link href={`/cartes/${carte.id}`} className="mt-1 block text-sm hover:underline">
         {afficherNumero && `${carte.localId} · `}
         {carte.name}
-      </p>
-    </Link>
+      </Link>
+    </div>
   );
 }

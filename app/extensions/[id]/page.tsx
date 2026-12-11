@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getExtension } from "@/lib/tcgdex";
 import CarteVignette from "@/components/CarteVignette";
+import Progression from "./Progression";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -23,11 +24,11 @@ export default async function PageExtension({ params }: Props) {
 
       <h1 className="mt-4 mb-2 text-3xl font-bold">{extension.name}</h1>
       <p className="mb-6 text-gray-500">{extension.cards.length} cartes</p>
-
+      <Progression ids={extension.cards.map((carte) => carte.id)} />
       <ul className="grid grid-cols-3 gap-4 md:grid-cols-6">
         {extension.cards.map((carte) => (
           <li key={carte.id}>
-            <CarteVignette carte={carte} afficherNumero />
+            <CarteVignette carte={carte} afficherNumero boutonRapide griserSiAbsente />
           </li>
         ))}
       </ul>

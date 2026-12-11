@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCarte } from "@/lib/tcgdex";
+import BoutonCollection from "./BoutonCollection";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -40,6 +41,10 @@ export default async function PageCarte({ params }: Props) {
             {carte.types && <li>Type : {carte.types.join(", ")}</li>}
             {carte.illustrator && <li>Illustrateur : {carte.illustrator}</li>}
           </ul>
+
+          <BoutonCollection
+            carte={{ id: carte.id, localId: carte.localId, name: carte.name, image: carte.image }}
+          />
 
           {carte.attacks && (
             <section className="mt-6">
