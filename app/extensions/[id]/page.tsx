@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getExtension } from "@/lib/tcgdex";
+import CarteVignette from "@/components/CarteVignette";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -26,21 +27,7 @@ export default async function PageExtension({ params }: Props) {
       <ul className="grid grid-cols-3 gap-4 md:grid-cols-6">
         {extension.cards.map((carte) => (
           <li key={carte.id}>
-            {carte.image ? (
-              <img
-                src={`${carte.image}/low.webp`}
-                alt={carte.name}
-                loading="lazy"
-                className="rounded-lg"
-              />
-            ) : (
-              <div className="flex aspect-5/7 items-center justify-center rounded-lg bg-gray-200 text-sm">
-                Pas d'image
-              </div>
-            )}
-            <p className="mt-1 text-sm">
-              {carte.localId} · {carte.name}
-            </p>
+            <CarteVignette carte={carte} afficherNumero />
           </li>
         ))}
       </ul>

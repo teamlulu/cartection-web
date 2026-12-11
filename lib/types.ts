@@ -17,3 +17,19 @@ export interface CarteResume {
 export interface ExtensionDetail extends Extension {
   cards: CarteResume[];
 }
+export interface Attaque {
+  name: string;
+  cost?: string[];
+  damage?: string | number;
+  effect?: string;
+}
+
+export interface CarteDetail extends CarteResume {
+  category: string;
+  illustrator?: string;
+  rarity?: string;
+  hp?: number;
+  types?: string[];
+  attacks?: Attaque[];
+  set: { id: string; name: string };
+}
