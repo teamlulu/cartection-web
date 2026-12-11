@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getExtension } from "@/lib/tcgdex";
 import { getIdsPossedes } from "@/lib/collection";
 import CarteVignette from "@/components/CarteVignette";
-import Progression from "./Progression";
+import Progression from "@/components/Progression";
 
 interface Props {
   params: Promise<{ id: string }>;

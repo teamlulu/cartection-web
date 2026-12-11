@@ -20,3 +20,15 @@ export async function getIdsPossedes(): Promise<string[]> {
   const cartes = await getCollection();
   return cartes.map((carte) => carte.id);
 }
+
+export async function getNbParExtension(): Promise<Record<string, number>> {
+  const cartes = await getCollection();
+  const compteur: Record<string, number> = {};
+
+  for (const carte of cartes) {
+    const extensionId = carte.id.slice(0, -(carte.localId.length + 1));
+    compteur[extensionId] = (compteur[extensionId] ?? 0) + 1;
+  }
+
+  return compteur;
+}
