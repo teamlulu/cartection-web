@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { deconnexion } from "../connexion/actions";
-import Bouton from "@/components/ui/Bouton";
+import BoutonDeconnexion from "./BoutonDeconnexion";
 import LienRetour from "@/components/ui/LienRetour";
 
 export default async function PageCompte() {
@@ -18,9 +17,7 @@ export default async function PageCompte() {
         Connecté en tant que <strong>{data.claims.email}</strong>
       </p>
 
-      <form action={deconnexion}>
-        <Bouton variante="secondaire">Se déconnecter</Bouton>
-      </form>
+      <BoutonDeconnexion />
     </main>
   );
 }

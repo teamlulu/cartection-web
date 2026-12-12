@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import EnTete from "@/components/EnTete";
+import BandeauHorsLigne from "@/components/BandeauHorsLigne";
+import EnregistrerSW from "@/components/EnregistrerSW";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -31,6 +33,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fr" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-fond font-sans text-texte">
+        <EnregistrerSW />
+        <BandeauHorsLigne />
         <EnTete />
         <div className="mx-auto w-full max-w-6xl flex-1">{children}</div>
       </body>

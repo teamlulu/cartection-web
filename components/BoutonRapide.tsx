@@ -2,6 +2,7 @@
 
 import { useTransition } from "react";
 import { ajouterCarte, retirerCarte } from "@/lib/actionsCollection";
+import { useEnLigne } from "@/lib/useEnLigne";
 import type { CarteResume } from "@/lib/types";
 
 interface Props {
@@ -11,6 +12,7 @@ interface Props {
 
 export default function BoutonRapide({ carte, possedee }: Props) {
   const [enCours, demarrer] = useTransition();
+  const enLigne = useEnLigne();
   const libelle = possedee
     ? `Retirer ${carte.name} de ma collection`
     : `Ajouter ${carte.name} à ma collection`;
@@ -25,7 +27,7 @@ export default function BoutonRapide({ carte, possedee }: Props) {
   return (
     <button
       onClick={basculer}
-      disabled={enCours}
+      disabled={enCours || !enLigne}
       aria-label={libelle}
       title={libelle}
       className={`absolute bottom-2 right-2 flex h-9 w-9 items-center justify-center rounded-full text-lg font-bold shadow transition disabled:opacity-50 ${
