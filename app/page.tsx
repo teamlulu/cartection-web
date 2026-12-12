@@ -1,3 +1,4 @@
+import LogoExtension from "@/components/LogoExtension";
 import Link from "next/link";
 import { getExtensions } from "@/lib/tcgdex";
 import { getNbParExtension } from "@/lib/collection";
@@ -22,9 +23,7 @@ export default async function Accueil() {
                 href={`/extensions/${extension.id}`}
                 className="block h-full rounded-lg border border-bordure bg-surface p-4 transition hover:border-accent"
               >
-                {extension.logo && (
-                  <img src={`${extension.logo}.webp`} alt="" className="mb-2 h-16 object-contain" />
-                )}
+                {extension.logo && <LogoExtension src={`${extension.logo}.webp`} />}
                 <p className="font-semibold">{extension.name}</p>
                 <p className="text-sm text-texte-doux">{extension.cardCount.total} cartes</p>
 

@@ -1,4 +1,5 @@
 import type { CarteResume } from "@/lib/types";
+import Image from "next/image";
 import Link from "next/link";
 import BoutonRapide from "./BoutonRapide";
 
@@ -26,10 +27,12 @@ export default function CarteVignette({
         <div className={grisee ? "opacity-40 grayscale transition hover:opacity-100 hover:grayscale-0" : ""}>
           <Link href={`/cartes/${carte.id}`} className="block rounded-lg hover:opacity-80" tabIndex={-1}>
             {carte.image ? (
-              <img
+              <Image
                 src={`${carte.image}/low.webp`}
                 alt=""
-                loading="lazy"
+                width={500}
+                height={700}
+                unoptimized
                 className="rounded-lg"
               />
             ) : (

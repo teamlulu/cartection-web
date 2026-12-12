@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getCarte } from "@/lib/tcgdex";
 import { getQuantites } from "@/lib/collection";
@@ -21,9 +22,13 @@ export default async function PageCarte({ params }: Props) {
 
       <div className="mt-4 grid gap-8 md:grid-cols-2">
         {carte.image ? (
-          <img
+          <Image
             src={`${carte.image}/high.webp`}
             alt={`Carte ${carte.name}`}
+            width={500}
+            height={700}
+            unoptimized
+            priority
             className="w-full max-w-sm rounded-xl"
           />
         ) : (
