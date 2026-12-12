@@ -58,7 +58,11 @@ test.describe("Pages publiques et protection des pages privées", () => {
     await page.getByRole("link", { name: "Mot de passe oublié ?" }).click();
     await expect(page).toHaveURL(/\/mot-de-passe-oublie$/);
     await expect(page.getByRole("heading", { level: 1, name: "Mot de passe oublié" })).toBeVisible();
-    await expect(page.getByLabel("Email")).toBeVisible();
+    // Next garde la page précédente (cachée) dans le DOM : on cible le formulaire visible.
+    const formulaire = page.locator("form").filter({
+      has: page.getByRole("button", { name: "Envoyer le lien" }),
+    });
+    await expect(formulaire.getByLabel("Email")).toBeVisible();
   });
 
   test("le changement de mot de passe est réservé aux personnes connectées", async ({ page }) => {
