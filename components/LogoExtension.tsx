@@ -28,7 +28,6 @@ export default function LogoExtension({ src }: Props) {
       alt=""
       width={200}
       height={64}
-      unoptimized
       onError={() => setErreur(true)}
       className="mb-2 h-16 w-auto object-contain"
     />

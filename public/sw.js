@@ -46,6 +46,8 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(memoireDabord(req, STATIC));
   } else if (url.hostname === "assets.tcgdex.net" && req.destination === "image") {
     event.respondWith(image(req));
+  } else if (url.origin === self.location.origin && url.pathname === "/_next/image") {
+    event.respondWith(imageOptimisee(req));
   } else if (req.mode === "navigate" && url.origin === self.location.origin) {
     event.respondWith(page(req, url));
   }
@@ -73,6 +75,18 @@ async function image(req) {
     reponse = await fetch(req);
   }
   if (reponse.ok || reponse.type === "opaque") {
+    await cache.put(req.url, reponse.clone());
+    limiter(cache);
+  }
+  return reponse;
+}
+
+async function imageOptimisee(req) {
+  const cache = await caches.open(IMAGES);
+  const trouve = await cache.match(req.url);
+  if (trouve) return trouve;
+  const reponse = await fetch(req);
+  if (reponse.ok) {
     await cache.put(req.url, reponse.clone());
     limiter(cache);
   }

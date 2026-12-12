@@ -1,10 +1,21 @@
+import { cacheLife } from "next/cache";
 import type { Extension, ExtensionDetail, CarteResume, CarteDetail } from "./types";
 
 const API = "https://api.tcgdex.net/v2/fr";
 const API_EN = "https://api.tcgdex.net/v2/en";
 
+async function logoExiste(url: string): Promise<boolean> {
+  try {
+    const reponse = await fetch(`${url}.webp`, { method: "HEAD" });
+    return reponse.status !== 404;
+  } catch {
+    return true; // en cas de doute (réseau), on garde le logo
+  }
+}
+
 export async function getExtensions(): Promise<Extension[]> {
   "use cache";
+  cacheLife("days");
   const [reponse, reponseEn] = await Promise.all([fetch(`${API}/sets`), fetch(`${API_EN}/sets`)]);
   if (!reponse.ok) throw new Error("Impossible de charger les extensions");
   const extensions: Extension[] = await reponse.json();
@@ -16,7 +27,16 @@ export async function getExtensions(): Promise<Extension[]> {
     for (const e of extensionsEn) if (e.logo) logosEn.set(e.id, e.logo);
   }
 
-  return extensions.map((e) => ({ ...e, logo: e.logo || logosEn.get(e.id) }));
+  // On ne garde que les logos qui existent vraiment : pas d'erreur 404 dans le navigateur.
+  return Promise.all(
+    extensions.map(async (e) => {
+      const candidats = [e.logo, logosEn.get(e.id)].filter((l): l is string => Boolean(l));
+      for (const logo of candidats) {
+        if (await logoExiste(logo)) return { ...e, logo };
+      }
+      return { ...e, logo: undefined };
+    })
+  );
 }
 
 export async function getExtension(id: string): Promise<ExtensionDetail | null> {
