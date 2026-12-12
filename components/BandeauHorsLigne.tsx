@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useModificationsEnAttente } from "@/lib/fileAttente";
 import { useEnLigne } from "@/lib/useEnLigne";
 
 export default function BandeauHorsLigne() {
   const enLigne = useEnLigne();
+  const nombre = Object.keys(useModificationsEnAttente()).length;
   const [date, setDate] = useState<string | null>(null);
 
   useEffect(() => {
@@ -26,7 +28,8 @@ export default function BandeauHorsLigne() {
   return (
     <div role="status" className="bg-texte px-4 py-2 text-center text-sm text-fond">
       Mode hors connexion
-      {date ? ` · données enregistrées le ${date}` : ""} · l&apos;ajout et le retrait de cartes sont désactivés.
+      {date ? ` · données enregistrées le ${date}` : ""} · vos ajouts et retraits seront envoyés au retour de la
+      connexion{nombre > 0 ? ` (${nombre} en attente)` : ""}.
     </div>
   );
 }

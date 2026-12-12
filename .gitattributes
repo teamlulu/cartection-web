@@ -1,0 +1,2 @@
+# Fins de ligne identiques sur Windows, Mac et Linux (évite les avertissements LF/CRLF).
+* text=auto eol=lf

@@ -1,9 +1,11 @@
+import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import EnTete from "@/components/EnTete";
 import PiedDePage from "@/components/PiedDePage";
 import BandeauHorsLigne from "@/components/BandeauHorsLigne";
 import EnregistrerSW from "@/components/EnregistrerSW";
+import SynchroCollection from "@/components/SynchroCollection";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -36,6 +38,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col bg-fond font-sans text-texte">
         <EnregistrerSW />
         <BandeauHorsLigne />
+        <Suspense fallback={null}>
+          <SynchroCollection />
+        </Suspense>
         <EnTete />
         <div className="mx-auto w-full max-w-6xl flex-1">{children}</div>
         <PiedDePage />

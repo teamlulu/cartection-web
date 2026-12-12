@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import Alerte from "@/components/ui/Alerte";
 import Bouton from "@/components/ui/Bouton";
 import { classesChamp } from "@/components/ui/Champ";
+import { viderFile } from "@/lib/fileAttente";
 import { useEnLigne } from "@/lib/useEnLigne";
 import { supprimerCompte } from "./actions";
 
@@ -16,6 +17,7 @@ export default function ZoneDanger() {
   function supprimer() {
     setErreur(null);
     demarrer(async () => {
+      viderFile();
       if ("caches" in window) await caches.delete("cartection-pages-v1");
       const resultat = await supprimerCompte(texte);
       if (resultat?.erreur) setErreur(resultat.erreur);
