@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import EnTete from "@/components/EnTete";
+import PiedDePage from "@/components/PiedDePage";
 import BandeauHorsLigne from "@/components/BandeauHorsLigne";
 import EnregistrerSW from "@/components/EnregistrerSW";
 import "./globals.css";
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <BandeauHorsLigne />
         <EnTete />
         <div className="mx-auto w-full max-w-6xl flex-1">{children}</div>
+        <PiedDePage />
       </body>
     </html>
   );
