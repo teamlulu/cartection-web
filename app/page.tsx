@@ -23,7 +23,7 @@ export default async function Accueil() {
                 href={`/extensions/${extension.id}`}
                 className="block h-full rounded-lg border border-bordure bg-surface p-4 transition hover:border-accent"
               >
-                {extension.logo && <LogoExtension src={`${extension.logo}.webp`} />}
+                <LogoExtension src={extension.logo ? `${extension.logo}.webp` : undefined} />
                 <p className="font-semibold">{extension.name}</p>
                 <p className="text-sm text-texte-doux">{extension.cardCount.total} cartes</p>
 

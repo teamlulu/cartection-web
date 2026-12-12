@@ -4,14 +4,14 @@ import Image from "next/image";
 import { useState } from "react";
 
 interface Props {
-  src: string;
+  src?: string;
 }
 
-// Certains logos annoncés par l'API n'existent pas (404) : on affiche un pictogramme à la place.
+// Pas de logo, ou logo introuvable (404) : on affiche un pictogramme à la place.
 export default function LogoExtension({ src }: Props) {
   const [erreur, setErreur] = useState(false);
 
-  if (erreur) {
+  if (!src || erreur) {
     return (
       <div className="mb-2 flex h-16 items-center" aria-hidden="true">
         <svg viewBox="0 0 40 56" className="h-14 w-auto text-texte-doux" fill="none">
