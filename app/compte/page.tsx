@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import BoutonDeconnexion from "./BoutonDeconnexion";
+import Link from "next/link";
 import ZoneDanger from "./ZoneDanger";
 import LienRetour from "@/components/ui/LienRetour";
 
@@ -17,6 +18,13 @@ export default async function PageCompte() {
       <p className="mb-6">
         Connecté en tant que <strong>{data.claims.email}</strong>
       </p>
+
+      <Link
+        href="/compte/nouveau-mot-de-passe"
+        className="mb-4 inline-flex min-h-11 items-center text-accent underline"
+      >
+        Changer mon mot de passe
+      </Link>
 
       <BoutonDeconnexion />
 

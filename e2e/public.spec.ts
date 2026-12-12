@@ -53,6 +53,19 @@ test.describe("Pages publiques et protection des pages privées", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Vérifiez votre boîte mail" })).toBeVisible();
   });
 
+  test("la page mot de passe oublié est accessible depuis la connexion", async ({ page }) => {
+    await page.goto("/connexion");
+    await page.getByRole("link", { name: "Mot de passe oublié ?" }).click();
+    await expect(page).toHaveURL(/\/mot-de-passe-oublie$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Mot de passe oublié" })).toBeVisible();
+    await expect(page.getByLabel("Email")).toBeVisible();
+  });
+
+  test("le changement de mot de passe est réservé aux personnes connectées", async ({ page }) => {
+    await page.goto("/compte/nouveau-mot-de-passe");
+    await expect(page).toHaveURL(/\/connexion$/);
+  });
+
   test("un mauvais mot de passe affiche une erreur", async ({ page }) => {
     await page.goto("/connexion");
     await page.getByLabel("Email").fill("personne-inconnue@example.com");
