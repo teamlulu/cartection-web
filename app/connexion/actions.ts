@@ -20,9 +20,12 @@ export async function connexion(formData: FormData) {
 
 export async function inscription(formData: FormData) {
   const supabase = await createClient();
-  const { error } = await supabase.auth.signUp(lireFormulaire(formData));
+  const { data, error } = await supabase.auth.signUp(lireFormulaire(formData));
 
   if (error) redirect(`/connexion?erreur=${encodeURIComponent(error.message)}`);
+
+  // Pas de session = la confirmation par e-mail est activée : il faut cliquer sur le lien reçu.
+  if (!data.session) redirect("/inscription-envoyee");
   redirect("/compte");
 }
 

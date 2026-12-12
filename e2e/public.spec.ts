@@ -40,6 +40,19 @@ test.describe("Pages publiques et protection des pages privées", () => {
     expect(reponse.status()).toBe(401);
   });
 
+  test("un lien de confirmation invalide renvoie vers la connexion avec une erreur", async ({ page }) => {
+    await page.goto("/auth/confirm?token_hash=invalide&type=email");
+    await expect(page).toHaveURL(/\/connexion\?erreur=/);
+    await expect(page.locator('[role="alert"]:not(#__next-route-announcer__)')).toContainText(
+      "Lien invalide ou expiré",
+    );
+  });
+
+  test("la page d'attente de confirmation s'affiche", async ({ page }) => {
+    await page.goto("/inscription-envoyee");
+    await expect(page.getByRole("heading", { level: 1, name: "Vérifiez votre boîte mail" })).toBeVisible();
+  });
+
   test("un mauvais mot de passe affiche une erreur", async ({ page }) => {
     await page.goto("/connexion");
     await page.getByLabel("Email").fill("personne-inconnue@example.com");

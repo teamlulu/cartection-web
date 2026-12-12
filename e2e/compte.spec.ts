@@ -5,6 +5,11 @@ import { expect, test } from "@playwright/test";
 // Prérequis : la confirmation d'e-mail est désactivée dans Supabase
 // et la fonction SQL supprimer_mon_compte() existe.
 test("inscription, export des données, suppression du compte", async ({ page }, testInfo) => {
+  test.skip(
+    process.env.E2E_CONFIRMATION_EMAIL === "1",
+    "Confirmation d'e-mail activée : le compte jetable ne peut pas se connecter sans le lien reçu.",
+  );
+
   const email = `test-${testInfo.project.name}-${Date.now()}@example.com`;
   const motDePasse = "MotDePasseDeTest-123";
 
