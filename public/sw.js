@@ -109,6 +109,12 @@ async function page(req, url) {
     }
     return reponse;
   } catch {
-    return copie ?? (await caches.match(OFFLINE_URL)) ?? Response.error();
+    if (copie) return copie;
+    // Lancement de l'appli sans réseau : on ouvre la collection si elle est en mémoire.
+    if (url.pathname === "/") {
+      const collection = await cache.match(new URL("/collection", self.location.origin).href);
+      if (collection) return Response.redirect("/collection", 302);
+    }
+    return (await caches.match(OFFLINE_URL)) ?? Response.error();
   }
 }
