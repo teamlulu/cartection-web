@@ -1,0 +1,51 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("Pages publiques et protection des pages privées", () => {
+  test("les mentions légales s'affichent avec le contact", async ({ page }) => {
+    await page.goto("/mentions-legales");
+    await expect(page.getByRole("heading", { level: 1, name: "Mentions légales" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /@gmail\.com$/ })).toBeVisible();
+  });
+
+  test("la politique de confidentialité s'affiche", async ({ page }) => {
+    await page.goto("/confidentialite");
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Politique de confidentialité" }),
+    ).toBeVisible();
+  });
+
+  test("le pied de page mène aux pages légales", async ({ page }) => {
+    await page.goto("/connexion");
+    const pied = page.getByRole("navigation", { name: "Informations légales" });
+
+    await pied.getByRole("link", { name: "Mentions légales" }).click();
+    await expect(page).toHaveURL(/\/mentions-legales$/);
+
+    await pied.getByRole("link", { name: "Politique de confidentialité" }).click();
+    await expect(page).toHaveURL(/\/confidentialite$/);
+  });
+
+  test("la collection est réservée aux personnes connectées", async ({ page }) => {
+    await page.goto("/collection");
+    await expect(page).toHaveURL(/\/connexion$/);
+  });
+
+  test("le compte est réservé aux personnes connectées", async ({ page }) => {
+    await page.goto("/compte");
+    await expect(page).toHaveURL(/\/connexion$/);
+  });
+
+  test("l'export de données refuse une personne non connectée", async ({ request }) => {
+    const reponse = await request.get("/compte/export");
+    expect(reponse.status()).toBe(401);
+  });
+
+  test("un mauvais mot de passe affiche une erreur", async ({ page }) => {
+    await page.goto("/connexion");
+    await page.getByLabel("Email").fill("personne-inconnue@example.com");
+    await page.getByLabel(/Mot de passe/).fill("mauvais-mot-de-passe");
+    await page.getByRole("button", { name: "Se connecter" }).click();
+
+    await expect(page.locator('[role="alert"]:not(#__next-route-announcer__)')).toContainText("Email ou mot de passe incorrect");
+  });
+});
